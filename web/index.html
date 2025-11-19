@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Aggregator - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>🔍 Content Aggregator</h1>
+                <p>Modern Content Search Engine</p>
+            </div>
+            <div class="sync-section">
+                <button id="syncBtn" class="btn btn-primary">
+                    <span id="syncIcon">🔄</span> Sync Providers
+                </button>
+                <button id="clearBtn" class="btn btn-danger">
+                    🗑️ Clear All Contents
+                </button>
+            </div>
+        </header>
+
+        <div class="search-section">
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Search by keyword (e.g., Go, MongoDB, Docker)..." 
+                    class="search-input"
+                />
+                <button id="searchBtn" class="btn btn-search">Search</button>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="typeFilter">Content Type:</label>
+                    <select id="typeFilter" class="filter-select">
+                        <option value="">All</option>
+                        <option value="video">Video</option>
+                        <option value="text">Text</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="sortBy">Sort By:</label>
+                    <select id="sortBy" class="filter-select">
+                        <option value="relevance">Relevance</option>
+                        <option value="popularity">Popularity</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="pageSize">Page Size:</label>
+                    <select id="pageSize" class="filter-select">
+                        <option value="10">10</option>
+                        <option value="20">20</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-section" id="statsSection" style="display: none;">
+            <div class="stat-card">
+                <div class="stat-value" id="totalResults">0</div>
+                <div class="stat-label">Total Results</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="currentPage">0</div>
+                <div class="stat-label">Current Page</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalPages">0</div>
+                <div class="stat-label">Total Pages</div>
+            </div>
+        </div>
+
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+
+        <div id="results" class="results-section"></div>
+
+        <div id="pagination" class="pagination" style="display: none;"></div>
+
+        <footer class="footer">
+            <p>Content Aggregator Service - Modern Go Backend</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
